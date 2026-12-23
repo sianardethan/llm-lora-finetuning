@@ -20,7 +20,21 @@ Compares three ways of using **Qwen2.5-0.5B-Instruct** to classify news articles
 
 Run [`lora_vs_full_finetuning.ipynb`](lora_vs_full_finetuning.ipynb) on a free Kaggle or Colab T4 GPU (about 30–45 minutes). It writes `results.md` and `results.json`.
 
-<!-- RESULTS: paste the table from results.md here after the run -->
+Qwen2.5-0.5B-Instruct, 4,000 training and 1,000 test examples, 1 epoch, Kaggle T4 GPU (95% confidence intervals):
+
+| Method | Accuracy | Trainable parameters | Peak GPU memory | Saved size | Training time |
+|---|---|---|---|---|---|
+| Zero-shot | 70.1% ± 2.8% | 0 | – | – | – |
+| LoRA (r=8) | **89.5% ± 1.9%** | 0.5 M | 10.2 GB | 2 MB | 6 min |
+| Full fine-tuning | 80.7% ± 2.4% | 494 M | 10.5 GB | 1,976 MB | 11 min |
+
+**What this shows:**
+- Training helps a lot: LoRA gains about 19 points over the zero-shot model.
+- LoRA trains **0.1% of the parameters** and saves a **2 MB** adapter instead of a 2 GB model, while scoring higher than full fine-tuning in this setup.
+- Full fine-tuning was not tuned (one learning rate, one epoch), so its lower score should not be read as a general rule.
+- Peak memory is similar because LoRA used batches of 8 and full fine-tuning batches of 4: on a model this small, activations dominate memory. Comparing memory fairly would need the same batch size.
+
+Run the notebook again to reproduce: results can vary slightly between runs.
 
 ## Run the tests (CPU, no download)
 
