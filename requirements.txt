@@ -1,4 +1,5 @@
 torch
+accelerate
 transformers
 peft
 datasets
